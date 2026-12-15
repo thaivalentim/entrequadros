@@ -6,7 +6,7 @@ const heroes = [
     id: 'aranha',
     nome: 'Spider-Man',
     image: {
-      src: '/images/spiderman.jpeg',
+      src: '/images/home/spiderman.jpeg',
       alt: 'Homem-Aranha com as mãos no rosto em um quadro colorido de HQ',
       width: 736,
       height: 736,
@@ -16,7 +16,7 @@ const heroes = [
     id: 'maravilha',
     nome: 'Wonder Woman',
     image: {
-      src: '/images/wonderwoman.jpeg',
+      src: '/images/home/wonderwoman.jpeg',
       alt: 'Mulher-Maravilha de perfil, com tiara e braceletes dourados',
       width: 736,
       height: 736,
@@ -26,7 +26,7 @@ const heroes = [
     id: 'pantera',
     nome: 'Black Panther',
     image: {
-      src: '/images/blackpanther.jpeg',
+      src: '/images/home/blackpanther.jpeg',
       alt: 'Pantera Negra com a máscara do traje',
       width: 530,
       height: 530,

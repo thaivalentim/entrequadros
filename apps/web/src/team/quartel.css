@@ -106,6 +106,10 @@
   text-transform: uppercase;
 }
 
+@media (max-width: 43rem) {
+  .quartel-tabs button { min-width: 0; padding-inline: .4rem; font-size: 1.15rem; }
+}
+
 .quartel-tabs button:hover { background: var(--paper-light); }
 
 .quartel-tabs button[aria-selected='true'] {

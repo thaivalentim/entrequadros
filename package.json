@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.13.0 || >=24"
   },
   "workspaces": [
     "apps/*"
@@ -13,6 +13,18 @@
     "dev": "npm run dev -w @heroes/api",
     "start:api": "npm run start -w @heroes/api",
     "dev:api": "npm run dev -w @heroes/api",
-    "dev:web": "npm run dev -w @heroes/web"
+    "dev:web": "npm run dev -w @heroes/web",
+    "test": "node --test",
+    "build": "npm run build -w @heroes/web",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test && npm run build",
+    "format": "prettier --write apps/api apps/web/src apps/web/vite.config.js shared docs README.md apps/web/README.md",
+    "setup:api": "node apps/api/config/createEnv.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
   }
 }

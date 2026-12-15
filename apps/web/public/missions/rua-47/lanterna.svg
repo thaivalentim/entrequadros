@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#091424"/>
+    </pattern>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="278" y1="206" x2="495" y2="206">
+      <stop stop-color="#fff4ba"/><stop offset="1" stop-color="#ffd45d" stop-opacity=".66"/>
+    </linearGradient>
+  </defs>
+  <path fill="#1e3e60" d="M0 0h400v400H0z"/>
+  <path fill="url(#dots)" d="M0 0h400L0 190zm400 130v270H0z"/>
+  <path fill="#081326" d="M0 193 87 143v161l38-10v106H0zm307 25 93-47v229H288z"/>
+  <path fill="#86a2b0" d="m0 145 217-52L0 162zm12 44 229-69L0 200zm245 21 143-44v6zm8 11 135-33v3z"/>
+  <g transform="rotate(-26 210 200)" stroke="#080f1b" stroke-width="6" stroke-linejoin="round">
+    <path fill="url(#beam)" stroke="none" d="M278 176 508 101v210l-230-75z"/>
+    <path fill="#0b1424" d="M6 179h172l52-31h47v116h-47l-52-26H6q-11-29 0-59z"/>
+    <path fill="#46698a" stroke="none" d="M9 183h170l53-31h38l-34 25-56 29H8z"/>
+    <path fill="#f9d38c" stroke="none" d="M11 183h168l53-31h33l-32 8-52 27H10z"/>
+    <path fill="#bd3840" d="M123 179v-9q0-4 4-4h36q4 0 4 4v9z" stroke-width="4"/>
+    <path fill="#132944" d="M230 148h47v116h-47q-24-58 0-116z"/>
+    <path fill="#537495" stroke="none" d="M223 183q2-18 10-31h31l-12 27z"/>
+    <path d="M238 152q-21 54 0 108m9-108q-20 54 0 108" fill="none" stroke-width="3"/>
+    <ellipse cx="278" cy="206" rx="27" ry="58" fill="#de8e4e"/>
+    <ellipse cx="279" cy="206" rx="19" ry="49" fill="#fff3b6" stroke-width="3"/>
+    <path fill="#fffbe2" stroke="none" d="m280 188 34-33-17 38 112-28-101 41 52 14-60-3 19 42-38-36-26 24 12-31-23-9 24-10-10-26z"/>
+    <!-- The thumb presses the switch, and the four fingers curl over the barrel. -->
+    <path fill="#efa776" d="M46 287q30-14 39-55l8-30q6-20 24-34l12-10q15-11 27-5 10 5 3 14-5 6-17 12l-10 6q-13 9-14 37 3-12 12-14 11-3 17 11-5-18 9-24 13-5 22 14-6-18 9-21 13-3 21 18-3-12 7-13 12-1 17 16l5 20q4 16-10 27-9 24-46 40l-32 13q-28 12-54 42z"/>
+    <path fill="#be5d4a" stroke="none" d="M81 279q25-20 36-48-1 23 16 29 15 6 22-7 15 10 27-5 12 6 21-6 11 4 25-2-4 23-47 50l-35 14q-24 11-52 38l-25-34z"/>
+    <path fill="#ffcf92" stroke="none" d="M98 204q6-20 23-32 14-12 27-15-4 6-12 9-28 16-36 40l-9 35zm25 22q2-12 9-13 7-1 11 11-8-6-20 2zm25-11q2-12 11-15 8-1 13 10-12-5-24 5zm31-6q2-13 10-16 8 0 13 12-10-5-23 4zm33 2q1-11 7-12 7 1 10 14-9-6-17-2z"/>
+    <path fill="none" stroke-width="3" stroke-linecap="round" d="M147 219q7 13 9 26 2 13-9 17-13 4-21-6m52-47q8 14 10 25 2 13-12 17-7 2-13-2m45-43q8 14 10 25 1 11-9 15-7 3-15-2m-78-68q8 0 12 5m-19 32q-6 6-8 13"/>
+    <path fill="#a72b39" d="M-31 285 57 267q29 27 49 84l-139 49z"/>
+    <path fill="#131528" stroke="none" d="m-34 306 86-27 17 25-23-5 37 27-26-7 22 36-113 39z"/>
+  </g>
+  <path fill="#ffdb69" d="m114 164-22-32 10-5 16 33zm11-10-2-43 11 1-5 41zm13-1 18-34 9 7-24 31z"/>
+</svg>

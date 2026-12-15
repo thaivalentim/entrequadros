@@ -1,7 +1,7 @@
 :is(.opening-area, .site-footer) :focus-visible { outline-color: var(--yellow); }
 
 .opening-area {
-  --opening-photo: url('/images/nycatnight.jpg');
+  --opening-photo: url('/images/home/nycatnight.jpg');
   display: flow-root;
   color: var(--paper-light);
   background-color: var(--night);
@@ -137,35 +137,6 @@
   right: 1.1rem;
   bottom: 0;
   transform-origin: right center;
-}
-
-.scene__speech {
-  position: absolute;
-  top: 0.6rem;
-  left: 1.1rem;
-  width: min(9.5rem, 43cqw);
-  padding: 0.6rem 0.8rem;
-  color: var(--ink);
-  background: var(--paper-light);
-  border: var(--line);
-  border-radius: 1.2rem;
-  box-shadow: 3px 3px 0 var(--ink);
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.scene__speech::before {
-  position: absolute;
-  top: 0.65rem;
-  left: -0.42rem;
-  width: 0.65rem;
-  height: 0.65rem;
-  background: inherit;
-  border-bottom: var(--line);
-  border-left: var(--line);
-  transform: skewY(25deg) rotate(30deg);
-  content: '';
 }
 
 .guide {

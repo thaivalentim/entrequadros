@@ -1,102 +1,35 @@
-# API com Node.js + Express + TypeORM + SQLite
+# Referência da API REST
 
-Um projeto didático para aprender **TypeORM**, **SQLite** e desenvolvimento de **APIs REST** com Node.js e Express.
+A API utiliza Express, TypeORM e SQLite. Execute os comandos de [configuração local](../../README.md#2-configurar-a-api) na raiz do repositório e inicie o serviço com `npm run dev:api`.
 
-## 📋 O que este projeto faz?
+O endereço padrão é `http://localhost:3001/api`. Os caminhos das tabelas abaixo são relativos a esse endereço. As requisições com corpo devem declarar `Content-Type: application/json`.
 
-- **Sistema de cadastro e login** com JWT
-- **Montagem de times de heróis** com validação rigorosa
-- **CRUD completo** para gerenciar heróis
-- **Autenticação segura** com bcrypt e tokens
-- **Banco SQLite** com TypeORM
-- **API REST** testável via Postman
+## Autenticação
 
-## 🛠️ Tecnologias utilizadas
+| Método e caminho | Corpo | Resultado |
+| --- | --- | --- |
+| `POST /auth/register` | `username`, `email`, `password` | HTTP 201 com `message` e `user.username` |
+| `POST /auth/login` | `username`, `password` | HTTP 200 com `message`, `user.username`, `token` e `redirect` |
 
-- **Node.js** - Runtime JavaScript
-- **Express** - Framework web
-- **TypeORM** - ORM para TypeScript/JavaScript
-- **SQLite** - Banco de dados local
-- **JWT** - Autenticação via tokens
-- **Bcrypt** - Criptografia de senhas
+O cadastro exige senha com pelo menos quatro caracteres. O servidor retorna HTTP 400 para campos obrigatórios ausentes, HTTP 409 para nome de usuário ou e-mail em uso e HTTP 401 para credenciais inválidas no login. O token tem validade de 24 horas. O campo `redirect` contém `/equipe`.
 
-## 📁 Estrutura do projeto
+As rotas de heróis e missões exigem o cabeçalho `Authorization: Bearer <token>`. A ausência do token resulta em HTTP 401. Tokens inválidos ou expirados resultam em HTTP 403.
 
-```
-├── config/
-│   └── database.js         # Configuração do SQLite
-├── controllers/
-│   ├── authController.js   # Lógica de login/cadastro
-│   └── heroController.js   # CRUD dos heróis
-├── middleware/
-│   └── auth.js             # Verificação JWT
-├── models/
-│   ├── User.js             # Modelo da tabela users
-│   └── Hero.js             # Modelo da tabela heroes_team
-├── routes/
-│   ├── auth.js             # Rotas de autenticação
-│   └── heroes.js           # Rotas CRUD de heróis
-├── utils/
-│   └── heroValidators.js   # Validadores de heróis
-├── .env                    # Variáveis de ambiente locais
-├── app.js                  # Servidor principal
-└── data/
-    └── heroes.sqlite       # Banco de dados (gerado automaticamente)
-```
+## Equipe
 
-## 🚀 Como executar
+| Método e caminho | Operação | Resposta de sucesso |
+| --- | --- | --- |
+| `POST /heroes/create` | Incluir uma ficha | HTTP 201 com `hero` |
+| `GET /heroes/team` | Listar a equipe por nível decrescente e data de criação crescente | HTTP 200 com `team` e `totalHeroes` |
+| `GET /heroes/:id` | Consultar uma ficha da conta | HTTP 200 com `hero` |
+| `PUT /heroes/:id` | Atualizar os campos enviados | HTTP 200 com `hero` |
+| `DELETE /heroes/:id` | Excluir uma ficha | HTTP 200 com `message` |
 
-### 1. Instale as dependências na raiz do repositório
-```bash
-npm install
-```
+### Exemplo de criação de ficha
 
-### 2. Configure as variáveis de ambiente
-Copie `apps/api/.env.example` para `apps/api/.env` e configure:
-```
-JWT_SECRET=sua_chave_secreta_aqui_256_bits
-```
-
-### 3. Execute o servidor na raiz do repositório
-```bash
-npm run dev:api
-```
-
-O servidor estará rodando em `http://localhost:3001`
-
-## 📡 Endpoints da API
-
-### Autenticação
-
-#### Cadastro
 ```http
-POST /api/auth/register
-Content-Type: application/json
-
-{
-  "username": "seu_usuario",
-  "password": "sua_senha",
-  "email": "seu@email.com"
-}
-```
-
-#### Login
-```http
-POST /api/auth/login
-Content-Type: application/json
-
-{
-  "username": "seu_usuario",
-  "password": "sua_senha"
-}
-```
-
-### CRUD de Heróis (Requer autenticação)
-
-#### Criar herói
-```http
-POST /api/heroes/create
-Authorization: Bearer SEU_TOKEN
+POST /api/heroes/create HTTP/1.1
+Authorization: Bearer <token>
 Content-Type: application/json
 
 {
@@ -108,102 +41,54 @@ Content-Type: application/json
 }
 ```
 
-#### Listar time
-```http
-GET /api/heroes/team
-Authorization: Bearer SEU_TOKEN
-```
+Os campos `nome` e `habilidade` são obrigatórios na criação. Consulte os [valores aceitos](../../shared/heroes/options.json). Os nomes utilizados no contrato podem diferir da tradução exibida na interface. Por exemplo, a ficha de Mulher-Maravilha utiliza `Wonder Woman`.
 
-#### Buscar herói específico
-```http
-GET /api/heroes/:id
-Authorization: Bearer SEU_TOKEN
-```
+O nível deve ser um inteiro de 1 a 100. Os valores padrão são nível 1, categoria `Herói` e origem nula. Na atualização, omitir `origem` preserva o valor atual. Enviar `null` remove a origem. Os valores `false`, `0` e `""` são inválidos para esse campo.
 
-#### Atualizar herói
+Uma ficha ausente na equipe resulta em HTTP 404. A repetição de um nome na mesma equipe resulta em HTTP 409.
+
+## Tentativas de missão
+
+O parâmetro `:missionId` corresponde ao campo `id` da [definição cadastrada](../../shared/missions/index.cjs). Os exemplos utilizam a missão [Apagão na Rua 47](../../shared/missions/apagao-na-rua-47.json).
+
+### Enviar uma escalação
+
 ```http
-PUT /api/heroes/:id
-Authorization: Bearer SEU_TOKEN
+POST /api/missoes/apagao-na-rua-47/tentativas HTTP/1.1
+Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "nivel": 100,
-  "categoria": "Deus"
+  "memberIds": [1, 2, 3],
+  "requestId": "8c850e3f-3d85-48e4-84f2-a704f4c156cd"
 }
 ```
 
-#### Deletar herói
+Obtenha os identificadores em `GET /heroes/team`. A lista deve conter inteiros positivos distintos e respeitar o limite `maxMembers` da missão. A edição 01 aceita de um a três integrantes.
+
+Gere um UUID v4 por tentativa. Em caso de falha de comunicação, repita a requisição com o mesmo `requestId`, a mesma missão e o mesmo conjunto de integrantes. A ordem dos identificadores é irrelevante.
+
+| HTTP | Condição |
+| --- | --- |
+| 201 | O servidor registrou a tentativa e retornou `id` e `report`. |
+| 200 | A tentativa já existe e o servidor retornou o boletim original. |
+| 400 | O UUID ou a lista de integrantes possui formato inválido. |
+| 404 | A missão está ausente do registro. |
+| 409 | A escalação contém uma ficha indisponível para a conta ou a chave já identifica outra missão ou escalação. |
+
+O boletim contém `title`, `opening`, `version`, `members`, `fronts`, `completed`, `score`, `maxScore` e `grade`. Cada frente registra o identificador, o título, o estado, os pontos, o peso, o integrante responsável ou `null` e o texto do desfecho. Consulte as [regras de avaliação](../../docs/MISSIONS.md).
+
+### Consultar o histórico
+
 ```http
-DELETE /api/heroes/:id
-Authorization: Bearer SEU_TOKEN
+GET /api/missoes/apagao-na-rua-47/tentativas HTTP/1.1
+Authorization: Bearer <token>
 ```
 
-## 🔐 Como testar com Postman
+A resposta HTTP 200 contém `history`, uma lista com até 20 registros em ordem decrescente de identificador. Cada registro contém `id`, `createdAt` e `report`. Uma conta sem tentativas recebe `{"history":[]}`. A consulta exige um identificador de missão cadastrado.
 
-1. **Cadastre um usuário** usando `/api/auth/register`
-2. **Faça login** usando `/api/auth/login`
-3. **Copie o token** da resposta do login
-4. **Use o token** no header `Authorization: Bearer TOKEN` nas rotas protegidas
-5. **Monte seu time** criando, listando, atualizando e removendo heróis
+## Testes
 
-## 🗄️ Banco de dados
+Execute `node --test apps/api/tests/integration/missions.test.js` na raiz para verificar o contrato de tentativas com HTTP e SQLite em memória. Utilize `npm test` para executar todas as suítes do repositório.
 
-O projeto usa **SQLite** com duas tabelas:
-
-### Tabela `users`
-- `id` - Chave primária auto-incremento
-- `username` - Nome de usuário único
-- `email` - Email único
-- `password` - Senha criptografada (bcrypt)
-- `createdAt` - Data de criação
-
-### Tabela `heroes_team`
-- `id` - Chave primária auto-incremento
-- `userId` - Referência ao usuário
-- `nome` - Nome do herói (validado)
-- `habilidade` - Poder do herói (validado)
-- `nivel` - Nível do herói (1-100)
-- `categoria` - Tipo do herói
-- `origem` - Origem do herói
-- `createdAt` - Data de criação
-- `updatedAt` - Data de atualização
-
-## 🦸‍♂️ Heróis Disponíveis
-
-**32 heróis válidos:** Superman, Batman, Wonder Woman, Flash, Spider-Man, Iron Man, Captain America, Thor, Hulk, e mais!
-
-**25 habilidades válidas:** Voo, Super Força, Velocidade, Invisibilidade, Telepatia, Magia, e mais!
-
-## 📚 Para visualizar o banco
-
-Use o **DB Browser for SQLite** para abrir o arquivo `apps/api/data/heroes.sqlite` e visualizar os dados.
-
-## 🎯 Conceitos aprendidos
-
-- **ORM (Object-Relational Mapping)** com TypeORM
-- **EntitySchema** para definir modelos
-- **Repository Pattern** para operações no banco
-- **Middleware** para autenticação
-- **JWT** para sessões stateless
-- **Bcrypt** para segurança de senhas
-- **Arquitetura MVC** (Model-View-Controller)
-- **API REST** com Express
-- **CRUD** completo
-- **Validações** de dados
-
-## 🔧 Scripts disponíveis
-
-- `npm start` - Executa a API
-- `npm run dev:api` - Executa a API com reinício automático
-
-## 📖 Documentação Técnica
-
-Veja o arquivo `ARQUITETURA_TECNICA.md` para entender como todas as tecnologias trabalham juntas.
-
-## 🤝 Contribuindo
-
-Este é um projeto didático! Sinta-se livre para:
-- Fazer fork
-- Sugerir melhorias
-- Adicionar novas funcionalidades
-- Usar como base para seus projetos
+[Arquitetura da aplicação](../../docs/TECHNICAL_ARCHITECTURE.md) · [Convenções de desenvolvimento](../../docs/CONTRIBUTING.md)

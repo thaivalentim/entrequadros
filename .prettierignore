@@ -1,0 +1,7 @@
+node_modules
+dist
+build
+context
+coverage
+package-lock.json
+apps/web/public

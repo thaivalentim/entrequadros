@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { AccountDialog } from '../account/AccountDialog.jsx';
 import { displayName } from '../heroes/heroDossiers.js';
 import { Landing } from '../home/Landing.jsx';
-import { catalogPath, readRoute } from './navigation.js';
+import { catalogPath, readRoute, teamPath } from './navigation.js';
 import { TeamPage } from '../team/TeamPage.jsx';
 import '../styles/global.css';
 import '../home/home.css';
@@ -40,7 +40,7 @@ export default function App() {
 
   const catalog = route.page === 'team' && route.view === 'catalogo';
   const authOpen = loginOpen || (!session && !loginDismissed && (
-    (route.page === 'team' && (!catalog || route.create)) || (route.page === 'dossier' && recovery)
+    (route.page === 'team' && (route.view === 'equipe' || route.create)) || (route.page === 'dossier' && recovery)
   ));
 
   const changeSession = useCallback((nextSession) => {
@@ -126,7 +126,7 @@ export default function App() {
 
   function changeView(view, focusHandled = false) {
     if (route.view === view) return;
-    navigate(view === 'catalogo' ? catalogPath : '/equipe', {
+    navigate(teamPath(view), {
       replace: route.page === 'team',
       focusHandled,
     });

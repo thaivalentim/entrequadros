@@ -34,7 +34,9 @@ function HeroSelect({ name, label, defaultValue = '', empty, error, autoFocus, r
       >
         {empty && <option value="">{empty}</option>}
         {savedOption && <option>{defaultValue}</option>}
-        {options.map((option) => <option key={option}>{option}</option>)}
+        {options.map((option) => (
+          <option key={option} value={option}>{name === 'nome' ? displayName(option) : option}</option>
+        ))}
       </select>
       <FieldError name={name} message={error} />
     </label>
@@ -47,7 +49,7 @@ export function HeroDialog({ action, pending, problem, onClose, onSubmit, blocke
   const values = action.draft ?? action.hero ?? { nome };
   const errorField = heroErrorField(problem);
   const errorFor = (name) => errorField === name ? problem.message : undefined;
-  const title = editing ? `Editar ficha de ${nome}` : 'Adicionar herói';
+  const title = editing ? `Editar ficha de ${displayName(nome)}` : 'Adicionar herói';
 
   function submit(event) {
     event.preventDefault();

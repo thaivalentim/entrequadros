@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" fill="#080f20">
+  <style>.variant {display:none} .variant:target {display:inline} :target ~ .noise {display:none}</style>
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1"/></pattern>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path fill="none" d="M0 22V0h22" stroke="#497090" stroke-width="2"/></pattern>
+    <pattern id="grill" width="10" height="13" patternUnits="userSpaceOnUse"><path d="M0 1h10v8H0z"/></pattern>
+    <g id="lamp"><circle r="18"/><circle r="12" fill="#ffcf4e"/><path fill="#fffbc3" d="M0-33 4-4 36 0 4 4 0 31-4 4-29 0-4-4z"/></g>
+  </defs>
+  <path fill="#1c3654" d="M0 0h500v400H0z"/>
+  <path fill="url(#dots)" d="M0 0h500L0 300z"/>
+  <path fill="#c96545" d="M0 293 500 82v318H0z"/>
+  <path fill="url(#dots)" d="M0 338 500 85v315H0z"/>
+  <g transform="translate(15 91) rotate(-10 250 138)" stroke="#080f20" stroke-width="9" stroke-linejoin="round">
+    <path fill="#091628" d="M0 0h380l105 79v214H68L0 213z"/>
+    <path fill="#537495" d="M0 0h380l105 79H68z"/>
+    <path d="M60 18h300l39 34H99z" fill="url(#grill)" stroke-width="3"/>
+    <path fill="#274462" d="M68 79h417v214H68z"/>
+    <path fill="none" stroke="#fcaa70" stroke-width="4" d="M69 290V80h416"/>
+    <path fill="#0e1e36" d="M112 107h236v88H112z"/>
+    <path fill="url(#grid)" stroke="none" d="M117 112h226v78H117z"/>
+    <circle cx="398" cy="152" r="37" fill="#597b97"/>
+    <path d="m378 173 40-46M106 235h29m-29 19h29"/>
+    <path fill="url(#grill)" d="M277 218h178v54H277z"/>
+    <circle cx="177" cy="244" r="12"/><circle cx="232" cy="244" r="12"/>
+    <g id="full" class="variant" stroke="none">
+      <path fill="none" stroke="#ffde67" stroke-width="5" d="M118 151h29l7-16 7 37 8-19h30l9-31 12 58 10-42 7 14h32l8-23 8 44 9-22h49"/>
+      <use href="#lamp" x="177" y="244"/><use href="#lamp" x="232" y="244"/>
+    </g>
+    <g id="partial" class="variant" stroke="none">
+      <path fill="none" stroke="#ffde67" stroke-width="5" d="M118 151h29l7-16 7 37 8-19h30l9-31 12 58 10-42 7 14h20m32 0h54"/>
+      <use href="#lamp" x="177" y="244"/>
+    </g>
+    <path class="noise" stroke="#b5d6d4" stroke-width="4" fill="none" d="M117 154l15-8 5 13 6-17 11 8 9-4 3 10 17-11 4 14 13-10 11 3 9-9 6 11 9-7 7 10 11-13 3 8 10-7 3 15 16-13 14 7 11-12 5 16 8-11 21 6"/>
+    <circle cx="454" cy="279" r="7" fill="#59809c" stroke-width="3"/>
+    <path d="M448 280h12v13h-12z" fill="#17283a" stroke-width="3"/>
+  </g>
+  <path fill="none" stroke="#090f20" stroke-width="9" d="M491 348c0 19-15 28-36 26-24-2-43-7-59 2-9 5-14 15-11 28"/>
+  <path fill="none" stroke="#355170" stroke-width="2" stroke-linecap="round" d="M488 353c-3 13-15 20-31 18-24-3-43-7-59 1"/>
+</svg>

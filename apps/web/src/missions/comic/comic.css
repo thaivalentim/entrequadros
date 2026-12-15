@@ -1,0 +1,322 @@
+/* Mantém a mesma árvore de navegação e o estado da tentativa durante a leitura. */
+#root:has(.comic-reader) .quartel-header,
+.quartel:has(.comic-reader) :is(.quartel-banner, .quartel-tabs, .quartel-feedback, .quartel-clipping) {
+  display: none;
+}
+.quartel:has(.comic-reader) {
+  background: var(--night);
+  padding: 0;
+}
+.quartel:has(.comic-reader) .quartel-workspace {
+  display: block;
+  margin: 0;
+}
+
+.mission-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, center);
+}
+.missing-art {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0.75rem;
+  background: #12283e;
+  color: var(--paper-light);
+  font-weight: 700;
+}
+.comic-reader {
+  --ink: #17171b;
+  --line: 2px solid var(--ink);
+  --yellow: #ffd65a;
+  --paper: #f7f1df;
+  --paper-light: #fffcf2;
+  --red-action: #a52330;
+  --gutter: clamp(6px, 1.3vw, 12px);
+  width: min(100%, 880px);
+  margin: auto;
+  color: var(--paper-light);
+}
+.comic-toolbar,
+.comic-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}
+.comic-toolbar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--night);
+}
+.comic-toolbar h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+.comic-toolbar button {
+  color: var(--yellow);
+}
+.comic-toolbar:focus {
+  outline: none;
+}
+.comic-controls {
+  padding-block: 1.25rem 2.5rem;
+}
+.comic-controls > :only-child {
+  margin-left: auto;
+}
+.comic-reader .text-button:hover {
+  color: var(--yellow);
+}
+.comic-reader :focus-visible {
+  outline-color: var(--yellow);
+}
+.comic-paper {
+  display: grid;
+  gap: var(--gutter);
+  padding: clamp(12px, 3vw, 28px);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 8px 25px #0004;
+}
+.comic-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.comic-panel {
+  grid-column: span var(--span);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  position: relative;
+  border: var(--line);
+  background: #183351;
+  isolation: isolate;
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.comic-panel:has(h2):not([data-safe='sky']) {
+  grid-template-rows: auto auto 1fr;
+}
+.comic-scene {
+  display: flex;
+  min-height: 0;
+  grid-row: -2;
+}
+.comic-drawing {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  container-type: inline-size;
+  min-width: 0;
+}
+.comic-drawing > .missing-art {
+  grid-area: 1 / 1;
+}
+.comic-drawing:has(.missing-art) :is(.balloon, .comic-sound) {
+  position: static;
+  margin: 0.5em auto;
+  grid-area: 2 / 1;
+}
+.comic-drawing:has(.missing-art) .balloon::after {
+  display: none;
+}
+.comic-panel:has(.missing-art) .comic-scene {
+  grid-area: auto;
+}
+.comic-panel:has(.missing-art) .narration {
+  margin: 0;
+}
+.comic-drawing > img {
+  position: absolute;
+  inset: 0;
+}
+.comic-drawing::before {
+  display: block;
+  content: '';
+  width: 100%;
+  min-height: clamp(9rem, 21vw, 12rem);
+  grid-area: 1 / 1;
+  aspect-ratio: var(--ratio, 1.65);
+  max-height: 22rem;
+}
+.comic-reaction {
+  position: relative;
+  flex: 0 0 30%;
+  max-width: 9rem;
+  background: var(--paper);
+  margin-right: -4%;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+  z-index: 1;
+}
+.comic-reaction .quartel-art {
+  position: absolute;
+  inset: 0 5px 0 0;
+  aspect-ratio: auto;
+  border: 0;
+  clip-path: inherit;
+}
+.comic-reaction .quartel-art--cyborg img {
+  transform: scale(1.6);
+  transform-origin: 27% 4%;
+}
+.comic-panel h2 {
+  font-size: clamp(2.15rem, 7.4vw, 4.2rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--paper-light);
+  text-align: center;
+  padding: 0.35em 0.2em;
+  text-wrap: balance;
+}
+.narration {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.45em 0.65em;
+  border-bottom: var(--line);
+  text-wrap: pretty;
+}
+[data-safe='sky'] {
+  grid-template-rows: 1fr auto;
+}
+[data-safe='sky'] .comic-scene {
+  grid-area: 1 / 1 / -1 / -1;
+  z-index: -1;
+}
+[data-safe='sky'] .comic-drawing::before {
+  aspect-ratio: var(--ratio, 2.5);
+  min-height: 12rem;
+}
+[data-safe='sky'] h2 {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin-inline: 5%;
+  letter-spacing: -0.025em;
+  transform: skew(-8deg) rotate(-3deg);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.085em var(--ink);
+  text-shadow:
+    0.05em 0.075em #b22530,
+    0.09em 0.12em var(--ink);
+}
+[data-safe='sky'] .narration {
+  grid-area: 2 / 1;
+  justify-self: start;
+  margin: 0.7em;
+  border: var(--line);
+  font-size: 1rem;
+}
+.comic-panel[data-safe='top-left'] .comic-sound {
+  position: absolute;
+  top: 13%;
+  left: 6%;
+  --sound-size: clamp(1rem, 10cqw, 1.8rem);
+  --sound-tilt: -10deg;
+  white-space: normal;
+}
+.balloon,
+.transmission {
+  position: relative;
+  background: var(--paper-light);
+  border: var(--line);
+  text-align: center;
+  text-wrap: balance;
+}
+.balloon {
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
+  margin: 0.35rem 7% 8rem 0;
+  max-width: 85%;
+  padding: 0.6em 1.1em;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.balloon::after {
+  content: '';
+  position: absolute;
+  top: 95%;
+  left: 55%;
+  width: 0.8rem;
+  height: 0.9rem;
+  background: var(--paper-light);
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: skew(-15deg, 45deg);
+}
+.transmission {
+  margin: 0.55em 0.65em 0.25em;
+  padding: 0.5em 0.85em;
+  font-style: italic;
+  font-synthesis: style;
+  z-index: 1;
+  transform: skew(-5deg);
+}
+.transmission::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 30%;
+  width: 2rem;
+  height: 1.65rem;
+  clip-path: polygon(0 0, 65% 0, 45% 40%, 100% 30%, 5% 100%, 35% 57%, 0 62%);
+  background: var(--paper-light);
+}
+@media (max-width: 43rem) {
+  .comic-panel {
+    grid-column: span var(--mobile-span);
+  }
+  .comic-drawing::before {
+    min-height: 10rem;
+    max-height: 19rem;
+  }
+  [data-safe='sky'] .comic-drawing::before {
+    aspect-ratio: 1.85;
+    max-height: 22rem;
+  }
+  [data-safe='right'] .comic-drawing::before {
+    aspect-ratio: 1.35;
+  }
+  .mission-art {
+    object-position: var(--mobile-focus, var(--focus, center));
+  }
+  .comic-toolbar {
+    padding: 0.2rem 0.55rem;
+    gap: 0.25rem;
+  }
+  .comic-toolbar h1 {
+    font-size: 1rem;
+  }
+  .comic-toolbar .text-button {
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 21rem) {
+  .comic-toolbar h1 {
+    font-size: 0.9rem;
+  }
+  .comic-toolbar .text-button {
+    font-size: 0.73rem;
+  }
+  .comic-panel .comic-sound {
+    --sound-size: 0.9rem;
+  }
+  [data-safe='sky'] h2 {
+    font-size: 9vw;
+  }
+}
+@media (max-height: 27rem) {
+  .comic-toolbar {
+    position: relative;
+  }
+}

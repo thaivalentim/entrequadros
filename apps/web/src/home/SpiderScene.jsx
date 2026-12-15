@@ -12,7 +12,7 @@ const restingWeb = 40;
 const webLeadIn = 60;
 const maximumTravel = 200;
 const swing = { distance: 15, degrees: 3.5 };
-const { sound, speech } = heroEasterEggs['homem-aranha'].web;
+const { sound } = heroEasterEggs['homem-aranha'].web;
 
 function clampProgress(value) {
   return Math.min(1, Math.max(0, value));
@@ -23,6 +23,12 @@ export function SpiderScene({ openingRef }) {
   const sceneRef = useRef(null);
   const imageRef = useRef(null);
   const webRef = useRef(null);
+
+  useEffect(() => {
+    if (!pulls) return;
+    const timer = setTimeout(() => setPulls(0), 5000);
+    return () => clearTimeout(timer);
+  }, [pulls]);
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -137,7 +143,7 @@ export function SpiderScene({ openingRef }) {
       <div className="scene__pivot">
         <img
           ref={imageRef}
-          src="/images/spider-hanging-cutout.webp"
+          src="/images/home/spider-hanging-cutout.webp"
           alt=""
           width={sprite.width}
           height={sprite.height}
@@ -147,13 +153,10 @@ export function SpiderScene({ openingRef }) {
       <div className="scene__web-end">
         <button className="scene__web-button" aria-label="Puxar a teia do Homem-Aranha" type="button" onClick={() => setPulls((count) => count + 1)} />
         {pulls > 0 && (
-          <div key={pulls} aria-hidden="true">
-            <span className="comic-sound scene__sound">{sound}</span>
-            <p className="scene__speech">{speech}</p>
-          </div>
+          <span key={pulls} className="comic-sound scene__sound" aria-hidden="true">{sound}</span>
         )}
       </div>
-      <span className="sr-only" role="status">{pulls > 0 && <span key={pulls}>{sound} {speech}</span>}</span>
+      <span className="sr-only" role="status">{pulls > 0 && <span key={pulls}>{sound}</span>}</span>
     </figure>
   );
 }

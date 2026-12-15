@@ -1,0 +1,76 @@
+{
+  "id": "apagao-na-rua-47",
+  "version": 1,
+  "title": "Apagão na Rua 47",
+  "location": "Rua 47",
+  "cover": {
+    "issue": "01",
+    "ink": "#132d46",
+    "accent": "#ffda63",
+    "backdrop": "/images/home/nycatnight.jpg",
+    "position": "50% 64%",
+    "teaser": "Duas lanternas se respondem na escuridão. Na frequência do Quartel, só se ouve estática."
+  },
+  "opening": "Dona Lúcia pisca a lanterna três vezes. Do terraço em frente, outra luz responde. Os dois prédios estão às escuras e o rádio do Quartel acaba de perder o sinal.",
+  "maxMembers": 3,
+  "art": { "src": "", "alt": "Dona Lúcia ergue a lanterna entre dois terraços apagados." },
+  "tasks": [
+    {
+      "id": "acesso",
+      "scene": "Primeiro terraço",
+      "clue": "Os socorristas enxergam a lanterna de Dona Lúcia do outro lado do vão. O último lance da escada cedeu.",
+      "title": "Abrir acesso ao primeiro terraço",
+      "required": true,
+      "weight": 40,
+      "skills": {
+        "Voo": 100,
+        "Teletransporte": 100,
+        "Controle da Gravidade": 100,
+        "Agilidade Sobrehumana": 60,
+        "Tecnologia Avançada": 60
+      },
+      "art": { "src": "", "alt": "O vão entre os terraços visto da altura dos socorristas." },
+      "story": {
+        "full": "{hero} abre passagem até o primeiro terraço. Dona Lúcia abaixa a lanterna para iluminar a chegada dos socorristas.",
+        "partial": "{hero} localiza uma passagem pelo prédio vizinho. Da outra ponta, Dona Lúcia mantém a luz acesa enquanto espera a equipe chegar.",
+        "open": "A lanterna continua piscando no primeiro terraço. Os socorristas ainda procuram uma passagem."
+      }
+    },
+    {
+      "id": "retirada",
+      "scene": "Prédio vizinho",
+      "clue": "No andar de cima, há gente à espera. Uma viga caída bloqueia a saída para a rua.",
+      "title": "Retirar os moradores do segundo prédio",
+      "required": true,
+      "weight": 45,
+      "skills": {
+        "Super Força": 100,
+        "Teletransporte": 100,
+        "Controle da Gravidade": 100,
+        "Voo": 60,
+        "Elasticidade": 60
+      },
+      "art": { "src": "", "alt": "Os moradores do segundo prédio se reúnem junto à saída." },
+      "story": {
+        "full": "{hero} conduz o último grupo até a rua. Na calçada, os vizinhos se chamam pelo nome até ouvir todas as respostas.",
+        "partial": "Com a ajuda de {hero}, o primeiro grupo chega à calçada. Ainda há moradores aguardando no segundo prédio.",
+        "open": "No segundo prédio, as famílias se reúnem perto da saída. A retirada continua pendente."
+      }
+    },
+    {
+      "id": "contato",
+      "scene": "Rádio do Quartel",
+      "clue": "O plantonista chama os dois prédios. Pela terceira vez, o alto-falante devolve apenas chiado.",
+      "title": "Restabelecer contato com o Quartel",
+      "required": false,
+      "weight": 15,
+      "skills": { "Telepatia": 100, "Tecnologia Avançada": 100, "Super Audição": 60 },
+      "art": { "src": "", "alt": "A mesa de comunicações do Quartel durante o apagão." },
+      "story": {
+        "full": "O relato de {hero} chega ao Quartel. Pela primeira vez desde o apagão, os dois prédios aparecem no mesmo boletim.",
+        "partial": "{hero} consegue ouvir os chamados da rua. A resposta do Quartel ainda se perde no escuro.",
+        "open": "O plantão aguarda notícias da Rua 47. O último espaço do boletim continua em branco."
+      }
+    }
+  ]
+}

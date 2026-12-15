@@ -3,7 +3,6 @@ export const heroEasterEggs = {
   'homem-aranha': {
     web: {
       sound: 'THWIP!',
-      speech: 'Opa! Não te vi aí.',
       source: 'https://soundofcomics.sdsu.edu/sound-effects/',
     },
     recruitment: {

@@ -41,3 +41,13 @@ Thumbs.db
 # Build
 dist/
 build/
+
+# Agentes
+/context/
+
+# Rascunhos locais e cobertura de testes
+/assets/drafts/
+coverage/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

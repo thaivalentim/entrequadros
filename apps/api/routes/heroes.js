@@ -1,11 +1,5 @@
 const express = require('express');
-const {
-    createHero,
-    getHeroes,
-    getHero,
-    updateHero,
-    deleteHero
-} = require('../controllers/heroController');
+const { createHero, getHeroes, getHero, updateHero, deleteHero } = require('../controllers/heroController');
 const authenticateToken = require('../middleware/auth');
 const router = express.Router();
 

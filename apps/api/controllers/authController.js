@@ -15,7 +15,7 @@ const register = async (req, res) => {
     }
 
     const userRepo = AppDataSource.getRepository('User');
-    
+
     const existingUser = await userRepo.findOneBy({ username });
     if (existingUser) {
       return res.status(409).json({ error: 'Usuário já existe' });
@@ -27,12 +27,12 @@ const register = async (req, res) => {
     await userRepo.insert({
       username,
       email,
-      password: hashedPassword
+      password: hashedPassword,
     });
 
     return res.status(201).json({
       message: 'Usuário registrado com sucesso',
-      user: { username }
+      user: { username },
     });
   } catch (error) {
     if (isUniqueConstraintError(error, 'users.username')) {
@@ -56,7 +56,7 @@ const login = async (req, res) => {
 
     const userRepo = AppDataSource.getRepository('User');
     const user = await userRepo.findOneBy({ username });
-    
+
     if (!user) {
       return res.status(401).json({ error: 'Credenciais inválidas' });
     }
@@ -66,17 +66,15 @@ const login = async (req, res) => {
       return res.status(401).json({ error: 'Credenciais inválidas' });
     }
 
-    const token = jwt.sign(
-      { userId: user.id, username: user.username },
-      process.env.JWT_SECRET,
-      { expiresIn: '24h' }
-    );
+    const token = jwt.sign({ userId: user.id, username: user.username }, process.env.JWT_SECRET, {
+      expiresIn: '24h',
+    });
 
-    return res.json({ 
-      message: 'Login efetuado com sucesso', 
+    return res.json({
+      message: 'Login efetuado com sucesso',
       user: { username },
       token: token,
-      redirect: '/dashboard'
+      redirect: '/equipe',
     });
   } catch (error) {
     console.error('Erro ao fazer login:', error);

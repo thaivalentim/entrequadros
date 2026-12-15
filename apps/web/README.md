@@ -1,39 +1,52 @@
-# Entrequadros Web
+# Interface web
 
-Interface em React e Vite para consultar fichas em quadrinhos e montar uma equipe de heróis.
+A interface utiliza React e Vite. Execute `npm ci` e `npm run dev:web` na raiz do repositório. O endereço local padrão é `http://localhost:5173`.
 
-## Desenvolvimento
+O Vite encaminha requisições iniciadas por `/api` para `http://127.0.0.1:3001` durante o desenvolvimento e a pré-visualização. Para utilizar outro servidor, defina `VITE_API_URL` com a URL completa da API, incluindo o prefixo `/api`, antes de iniciar o Vite ou gerar o build.
 
-Na raiz do repositório, instale as dependências e inicie o Vite com Node.js 22.12 ou mais recente.
+## Navegação
 
-```bash
-npm install
-npm run dev:web
-```
+| Caminho | Conteúdo | Acesso |
+| --- | --- | --- |
+| `/` | Página inicial | Público |
+| `/equipe` | Gerenciamento de integrantes | Autenticado |
+| `/equipe?aba=catalogo` | Catálogo de heróis | Público |
+| `/herois/<id>` | Ficha e história do herói | Público |
+| `/equipe?aba=missoes` | Lista de edições | Público |
+| `/equipe?aba=missoes&missao=apagao-na-rua-47` | Chamado da edição 01 | Público para leitura, autenticado para envio e histórico |
+| `/entrequadros/index.html` | Estudo de identidade visual e arquivos SVG | Público |
 
-Abra o endereço indicado pelo Vite, normalmente `http://localhost:5173`. A página inicial, o catálogo e as fichas públicas funcionam sem a API. Para criar uma conta, entrar ou gerenciar sua equipe, inicie a API em outro terminal. [Configuração da API](../api/README.md)
+A [navegação](src/app/navigation.js) associa as abas aos parâmetros da URL. O [layout do Quartel](src/team/TeamLayout.jsx) implementa a navegação pelas setas horizontais e pelas teclas Home e End. A equipe da conta é carregada por [useTeam](src/team/useTeam.js).
 
-O Vite encaminha `/api` para `http://127.0.0.1:3001`. Use `VITE_API_URL` para configurar outro endereço, incluindo o caminho `/api`.
+## Catálogo de heróis
 
-## Identidade visual
+1. Inclua o nome utilizado pela API na lista `nome` de [opções compartilhadas](../../shared/heroes/options.json).
+2. Use o mesmo nome como chave em [heroDossiers.js](src/heroes/heroDossiers.js). Defina um identificador de URL exclusivo, o nome de exibição e os quadros da história.
+3. Salve o retrato em `public/hero-catalog-board/`. Registre o arquivo e o ponto de recorte em [HeroArt.jsx](src/heroes/HeroArt.jsx) e documente sua [origem](IMAGE_CREDITS.md).
+4. Reinicie a API e a interface. Verifique a pesquisa por nome, a ficha e a inclusão do integrante na equipe.
 
-Com o Vite em execução, abra `/entrequadros/index.html` para consultar o estudo de marca, comparar as três propostas e baixar os SVGs. A interface usa a proposta Composição de página com acento vermelho. [Arquivos do estudo de identidade visual](public/entrequadros/)
+A aplicação apresenta nomes traduzidos e mantém os identificadores da API nos formulários. As confirmações de inclusão, edição e remoção ficam visíveis por cinco segundos. O recorte do Clarim Diário e o efeito da teia na página inicial seguem o mesmo intervalo.
 
-## Catálogo
+## Módulo de missões
 
-O catálogo fica em `/equipe?aba=catalogo`, e cada ficha pública usa `/herois/<id>`.
+| Caminho em `src/missions/` | Responsabilidade |
+| --- | --- |
+| [MissionPanel.jsx](src/missions/MissionPanel.jsx) | Seleção da edição, composição das etapas e controle de foco |
+| [components/](src/missions/components/) | Catálogo, chamado, escalação, boletim e histórico |
+| [hooks/useMissionAttempt.js](src/missions/hooks/useMissionAttempt.js) | Seleção de integrantes, etapas, cancelamento, recuperação da sessão e reenvio |
+| [services/missionApi.js](src/missions/services/missionApi.js) | Requisições de envio e consulta de tentativas |
+| [comic/](src/missions/comic/) | Montagem de páginas, quadros, diálogos e navegação do leitor |
+| [editions/](src/missions/editions/index.js) | Registro de roteiros e imagens por missão e versão |
+| [utils/](src/missions/utils/) | Resolução de imagens e aplicação das cores da edição |
+| [tests/](src/missions/tests/) | Testes de apresentação e consistência do catálogo |
 
-### Adicionar um herói
+Consulte o [guia de missões](../../docs/MISSIONS.md) para incluir uma edição e manter a compatibilidade com boletins anteriores.
 
-1. Adicione o nome a `NOMES_VALIDOS` e use o mesmo nome como chave da ficha. [Validadores da API](../api/utils/heroValidators.js) · [Fichas](src/heroes/heroDossiers.js)
-2. Defina um `id` único para a URL e preencha os dados e os quadros da ficha.
-3. Salve o retrato em `public/hero-catalog-board/` e registre o arquivo e seu ponto de recorte. [Mapa de retratos](src/heroes/HeroArt.jsx) · [Créditos das imagens](IMAGE_CREDITS.md)
+## Build e publicação
 
-## Build
-
-```bash
-npm run build -w @heroes/web
+```sh
+npm run build
 npm exec -w @heroes/web -- vite preview
 ```
 
-O build gera `apps/web/dist/`. Na hospedagem estática, configure o servidor para servir `index.html` nas rotas da aplicação, como `/equipe` e `/herois/<id>`.
+Publique o conteúdo de `apps/web/dist/`. Configure o servidor para encaminhar as rotas da aplicação para `index.html` e servir os arquivos estáticos existentes. Quando a interface utilizar o caminho relativo `/api`, encaminhe essas requisições à API antes de aplicar a regra de navegação da aplicação.

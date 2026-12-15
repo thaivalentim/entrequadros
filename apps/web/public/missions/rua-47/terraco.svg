@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" fill="#081120">
+  <style>.variant {display:none} .variant:target {display:inline}</style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#183351"/><stop offset=".33" stop-color="#537798"/>
+      <stop offset=".6" stop-color="#ff9965"/><stop offset="1" stop-color="#743e55"/>
+    </linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25"/></pattern>
+    <pattern id="windows" width="26" height="33" patternUnits="userSpaceOnUse">
+      <path d="M3 3h12v21H3zM0 25h20v2H0z"/>
+    </pattern>
+    <g id="helmet">
+      <path d="M-7-77q0-15 11-15 12 0 14 13l4 4-11 3-2 9-9 1-5-8z"/>
+      <path d="M-10-76q2-17 14-17 11 0 16 13l5 2-3 4-31 1z" fill="#ffb34b"/>
+      <path d="M12-74h8l-4 6-4 1z" fill="#f5ba82"/>
+    </g>
+    <g id="medic">
+      <path d="m-14-3 2-9 4-20 3-27 8-7 9 2 10 17 12-10 5 6-15 15-13-8 2 15 9 11 9 3 1 6-17 1L3-24-4-8-3-2z"/>
+      <use href="#helmet"/>
+      <path d="m-4-56 9-7 5 8 1 15-12 3zm18 3 9 9 9-8 3 3-12 11-7-5z" fill="#db882d"/>
+      <path d="M-2-49l12-4v5l-12 4zm15 28 6 6-4 1-6-6z" fill="#ffe0a2"/>
+      <path d="m35-58 4-2 3 3-3 5-4-1z" fill="#f5ba82"/>
+    </g>
+    <g id="medic-ahead">
+      <path d="m-25 3 1-7 10-7 8-18-3-24 9-12 12 1 12 18 12 3-2 8-15-2-9-10 1 15 11 6 5 18 9 2v5H22l-9-16-12-5-9 17z"/>
+      <use href="#helmet" transform="translate(3 -1)"/>
+      <path d="m-5-53 8-9 7 7 3 17-17 5zm20 0 9 10 9 1-1 4-11-2-5-6z" fill="#db882d"/>
+      <path d="m-4-47 15-4 1 4-16 5zm22 28 4 8-4 1-4-8z" fill="#ffe0a2"/>
+      <path d="m35-43 5 1 2 4-3 3-5-1z" fill="#f5ba82"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h500v400H0z"/>
+  <path fill="url(#dots)" opacity=".5" d="M0 0h500v86L0 172z"/>
+  <path fill="#69506a" d="M52 180h119v-43h43v37h19v-14h25v43h30v-36h18v-31h4v-28h4v28h16v12h29v111H50z"/>
+  <path fill="#253952" d="M0 126h146v68h48v-9h51v50h18v-39h28v-14h42v-19h45v236H0z"/>
+  <path fill="url(#windows)" opacity=".65" d="M0 145h146v59h96v83h37v-85h83v198H0z"/>
+  <path d="M0 71h59v31h48v106h39v45l44 11v136H0zm320 120 180-36v245H320z"/>
+  <path fill="#466581" d="M334 208l166-29v221H334z"/>
+  <path fill="url(#windows)" d="M340 223l160-31v208H340z"/>
+  <path d="M419 186V72l81-19v118z"/>
+  <path fill="#778e9d" d="m320 191 98-35 82-9v19z"/>
+  <path d="M393 176h-33l6-35-8-9-13 1-2-9 17-4q5-1 9 4l3-7q-8-6-6-17 3-11 13-9 13 3 11 15l-7 10 11 13-5 25z"/>
+  <path fill="#c84536" d="m359 124 8 3 9-8 7 5-3 26-13 10 4-21-9-9-12 2-1-6zm21 29-4 21h-5z"/>
+  <path fill="#f6c294" d="m368 101 12-2-2 12-5 5-5-4-2-5-3-1z"/>
+  <path fill="#fae1c7" d="M365 103q1-16 14-15l8 4q10-5 9 6l-7 3-5 8-2-13q-6 6-17 7z"/>
+  <path fill="#ffd857" opacity=".53" d="m326 122-213 13-6 80 219-85z"/>
+  <path fill="#16293d" stroke="#0a1120" stroke-width="2" d="M326 120h7l4 3h16v7h-16l-4 3h-7z"/>
+  <ellipse cx="326" cy="126.5" rx="3" ry="6.5" fill="#ffdb7c"/>
+  <path fill="#f6c294" stroke="#0a1120" stroke-width="1.5" d="m347 124-5-3q-3-1-4 1l3 3-5-1q-3 1-2 4 1 4 7 5l7-2z"/>
+  <path fill="#fff6bc" d="m325 112 2 11 11-4-8 7 7 8-10-5-3 12-2-12-23 4 22-7-8-5 10 2z"/>
+  <path d="m0 257 190 7 20 13-14 17 28 10-19 10 25 9-8 9 34 11-15 10 27 17-14 30H0z"/>
+  <path fill="#42627f" d="m0 257 127-26 63 33-81 26zM165 298l34-12 12 8-39 12zm16 19 33-9 12 10-37 7zm23 21 28-9 11 9-31 9zm21 22 24-7 13 12-31 6z"/>
+  <path fill="url(#dots)" d="M0 256l127-25 63 33-81 26z"/>
+  <path fill="none" stroke="#070f1f" stroke-width="6" d="M54 259v-58l80-21 46 29v58m-68-20v-54m43 1v53m81 78 44-8 17 9m-72-9 21-25"/>
+  <g id="partial" class="variant">
+    <path stroke="#101624" stroke-width="8" d="m126 245 125-45v23l-100 45z"/>
+    <path d="m127 246 121-45 15 7-113 50z" fill="#ffd566"/>
+    <use href="#medic" transform="translate(182 238) scale(.78)"/>
+  </g>
+  <g id="full" class="variant">
+    <path fill="#101725" stroke="#0b1320" stroke-width="6" d="m113 251 212-63 37 4-191 85-35-4z"/>
+    <path fill="#ffc85a" d="m112 251 215-63 35 4-204 76z"/>
+    <use href="#medic" transform="translate(218 236) scale(.86)"/>
+    <use href="#medic-ahead" transform="translate(301 207) scale(.76)"/>
+    <path fill="none" stroke="#0a1424" stroke-width="5" d="M158 272v-43l201-63v26m-148 60v-40m49 20v-35m45 15v-30"/>
+  </g>
+</svg>

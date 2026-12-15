@@ -1,45 +1,37 @@
 # Entrequadros
 
-Entrequadros é uma aplicação web para explorar um catálogo de heróis, ler suas histórias em quadrinhos e montar uma equipe no Quartel. Desenvolvido como projeto de estudo, combina uma interface em React e Vite com uma API REST em Express, autenticação com JWT e persistência em SQLite via TypeORM.
+Entrequadros é uma aplicação web para explorar um catálogo de heróis, ler histórias em quadrinhos, montar uma equipe e participar de missões no Quartel. O projeto utiliza React e Vite na interface, Express na API e SQLite com TypeORM para persistência.
 
 ## Como executar localmente
 
-Use **Node.js 22.12 ou superior** com npm. O projeto recomenda a versão 22, indicada no `.nvmrc`. Execute os comandos na raiz do repositório, onde estão `package.json` e `package-lock.json`.
+Execute os comandos na raiz do repositório, onde estão `package.json` e `package-lock.json`. Siga as instruções do seu sistema operacional.
 
-### 1. Prepare o Node.js
+### Pré-requisitos
 
-Se você já tem uma versão compatível do Node.js e do npm, siga para o passo 2.
+Use **Node.js 22.13 ou mais recente da série 22**, conforme a versão principal indicada no [`.nvmrc`](.nvmrc). O projeto também aceita Node.js 24 ou superior. Se já tiver uma versão compatível e o npm, siga para o passo 1.
 
 **Windows (PowerShell)**
 
-Se ainda precisar instalar o Node.js, use o WinGet e reabra o PowerShell. O instalador inclui o npm.
+Instale o Node.js pelo WinGet e reabra o PowerShell. O instalador inclui o npm.
 
 ```powershell
 winget install --id OpenJS.NodeJS.22 --exact --source winget
 ```
 
-Se o WinGet estiver indisponível, use o instalador do Node.js 22 para Windows. [Downloads oficiais do Node.js](https://nodejs.org/en/download)
+Se o WinGet estiver indisponível, utilize o [instalador oficial do Node.js](https://nodejs.org/en/download).
 
 **Linux (Bash)**
 
-Se ainda precisar instalar o Node.js, use o `nvm`. Caso ele ainda não esteja disponível no seu terminal, instale-o primeiro. [Guia oficial do nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
-source ~/.bashrc
-command -v nvm
-```
-
-Na raiz do repositório, instale e selecione a versão indicada no `.nvmrc`.
+Se necessário, [instale o nvm](https://github.com/nvm-sh/nvm#installing-and-updating) e reabra o terminal. Na raiz do repositório, instale e selecione a versão indicada no `.nvmrc`.
 
 ```bash
 nvm install
 nvm use
 ```
 
-### 2. Instale as dependências
+### 1. Instalar as dependências
 
-O `npm ci` instala as dependências da API e da interface conforme o lockfile compartilhado.
+Confira as versões do Node.js e do npm. O comando `npm ci` instala as dependências da API e da interface.
 
 **Windows (PowerShell)**
 
@@ -57,53 +49,46 @@ npm --version
 npm ci
 ```
 
-### 3. Configure a API
+### 2. Configurar a API
 
-A API usa a variável `JWT_SECRET` para autenticação. Os comandos abaixo geram uma chave aleatória de 256 bits e criam `apps/api/.env` somente se o arquivo ainda não existir. Se já tiver esse arquivo, confira se ele contém uma chave configurada. [Modelo de arquivo de ambiente](apps/api/.env.example)
+Se o `.env` e o `heroes.sqlite` ainda estiverem na raiz, pare a API e faça uma cópia de segurança. Antes de executar o comando abaixo, copie o `.env` para `apps/api/` e o banco para `apps/api/data/`, sem sobrescrever arquivos existentes.
 
-Se você tem uma instalação anterior com o banco e o `.env` na raiz, copie `heroes.sqlite` para `apps/api/data/` e reutilize a chave em `apps/api/.env`. Faça isso antes de executar os comandos abaixo e apenas se os arquivos de destino ainda não existirem.
+O comando `setup:api` cria `apps/api/.env` com uma chave aleatória para `JWT_SECRET`. Se o arquivo já existir, o comando preserva seu conteúdo. Nesse caso, confira se a chave está definida conforme o [modelo](apps/api/.env.example).
 
 **Windows (PowerShell)**
 
 ```powershell
-if (-not (Test-Path -LiteralPath 'apps/api/.env')) {
-    $jwtSecret = node -p "require('node:crypto').randomBytes(32).toString('hex')"
-    if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar JWT_SECRET.' }
-    "JWT_SECRET=$jwtSecret" | Set-Content -LiteralPath 'apps/api/.env' -Encoding ascii
-}
+npm.cmd run setup:api
 ```
 
 **Linux (Bash)**
 
 ```bash
-if [ ! -e apps/api/.env ]; then
-  jwt_secret=$(node -p "require('node:crypto').randomBytes(32).toString('hex')") &&
-    printf 'JWT_SECRET=%s\n' "$jwt_secret" > apps/api/.env
-fi
+npm run setup:api
 ```
 
-### 4. Inicie a API e a interface
+### 3. Iniciar a API e a interface
 
-Abra dois terminais na raiz do repositório. Se usar `nvm`, execute `nvm use` em cada um.
+Abra dois terminais na raiz do repositório. Se utilizar o nvm, execute `nvm use` em cada terminal.
 
 | Terminal | Windows (PowerShell) | Linux (Bash) | Endereço padrão |
 | --- | --- | --- | --- |
-| 1 · API | `npm.cmd run dev:api` | `npm run dev:api` | `http://localhost:3001` |
-| 2 · Interface | `npm.cmd run dev:web` | `npm run dev:web` | `http://localhost:5173` |
+| 1. API | `npm.cmd run dev:api` | `npm run dev:api` | `http://localhost:3001` |
+| 2. Interface | `npm.cmd run dev:web` | `npm run dev:web` | [http://localhost:5173](http://localhost:5173) |
 
-Inicie a API no primeiro terminal e mantenha-o aberto. Depois, inicie a interface no segundo e abra o endereço exibido pelo Vite. A página inicial, o catálogo e as fichas públicas funcionam com a interface sozinha. Criar conta, entrar e gerenciar a equipe requerem a API.
+Mantenha os dois terminais abertos e acesse o endereço exibido pelo Vite. Na primeira execução, a API cria o banco em `apps/api/data/heroes.sqlite` se ele ainda não existir.
 
-Na primeira execução, a API cria o banco em `apps/api/data/heroes.sqlite` se ele ainda não existir. Para iniciar a API sem reinício automático, use `npm.cmd start` no Windows ou `npm start` no Linux.
+Para acessar apenas a página inicial, o catálogo, as fichas públicas e os chamados das missões, inicie somente a interface. A autenticação, o gerenciamento da equipe, o envio de escalações e a consulta ao histórico exigem a API.
 
-### Executar apenas a interface
+## Verificação do projeto
 
-Para instalar somente as dependências da interface, use `npm.cmd install -w @heroes/web` no Windows ou `npm install -w @heroes/web` no Linux. Em seguida, rode o comando da interface do passo 4.
+Execute `npm.cmd run check` no Windows ou `npm run check` no Linux para verificar o código com ESLint, executar os testes e gerar o build da interface.
 
 ## Estrutura e documentação
 
-A raiz reúne os scripts e o lockfile dos dois workspaces npm.
-
 | Pasta | Responsabilidade | Documentação |
 | --- | --- | --- |
-| `apps/web/` | Interface, catálogo, fichas em quadrinhos e Quartel | [Frontend](apps/web/README.md) · [Estudo de identidade visual](apps/web/public/entrequadros/) |
-| `apps/api/` | Autenticação, gerenciamento de equipes e persistência | [API e endpoints](apps/api/README.md) · [Arquitetura técnica](apps/api/ARQUITETURA_TECNICA.md) |
+| `apps/web/` | Interface, catálogo, Quartel e leitor de quadrinhos | [Frontend](apps/web/README.md) · [Créditos das imagens](apps/web/IMAGE_CREDITS.md) |
+| `apps/api/` | Autenticação, equipes, avaliação de missões e histórico | [API e endpoints](apps/api/README.md) |
+| `shared/` | Dados utilizados pela API e pela interface | [Heróis](shared/heroes/options.json) · [Missões](shared/missions/index.cjs) |
+| `docs/` | Arquitetura, regras de negócio e convenções de desenvolvimento | [Arquitetura](docs/TECHNICAL_ARCHITECTURE.md) · [Guia de missões](docs/MISSIONS.md) · [Contribuição](docs/CONTRIBUTING.md) |

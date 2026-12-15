@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { HeroArt, HeroThumbnail } from '../heroes/HeroArt.jsx';
+import { displayName } from '../heroes/heroDossiers.js';
 import { TeamEmptyState } from './TeamEmptyState.jsx';
 import { TeamLoadState } from './TeamLoadState.jsx';
 
@@ -30,7 +31,7 @@ function TeamDetail({ hero, onEdit, onRemove }) {
     <article className="quartel-file" id={`ficha-${hero.id}`} aria-labelledby={`ficha-titulo-${hero.id}`}>
       <HeroArt nome={hero.nome} detail />
       <div className="quartel-file__body">
-        <h3 id={`ficha-titulo-${hero.id}`} className="quartel-file__name" tabIndex={-1}>{hero.nome}</h3>
+        <h3 id={`ficha-titulo-${hero.id}`} className="quartel-file__name" tabIndex={-1}>{displayName(hero.nome)}</h3>
         <HeroFields hero={hero} />
         <div className="quartel-file__actions">
           <button className="button button--red" type="button" onClick={(event) => onEdit(hero, event.currentTarget)}>
@@ -85,7 +86,7 @@ export function TeamRoster({ result, selected, onSelect, onAdd, onEdit, onRemove
                 >
                   <HeroThumbnail nome={hero.nome} />
                   <span className="quartel-row__data">
-                    <strong>{hero.nome}</strong>
+                    <strong>{displayName(hero.nome)}</strong>
                     <span>{hero.habilidade}</span>
                   </span>
                   <span className="quartel-row__arrow" aria-hidden="true">{active ? '→' : '›'}</span>

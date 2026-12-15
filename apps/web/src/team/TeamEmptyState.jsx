@@ -7,7 +7,7 @@ export function TeamEmptyState() {
       </div>
       <img
         className="quartel-empty__art"
-        src="/images/noheroyet_img.jpeg"
+        src="/images/team/no-hero-yet.jpeg"
         width="736"
         height="1117"
         alt="Uma mão verde aperta o rosto de Deadpool, que diz que não é assim que se trata um convidado."
