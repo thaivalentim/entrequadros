@@ -10,10 +10,14 @@ O endereço padrão é `http://localhost:3001/api`. Os caminhos das tabelas abai
 | --- | --- | --- |
 | `POST /auth/register` | `username`, `email`, `password` | HTTP 201 com `message` e `user.username` |
 | `POST /auth/login` | `username`, `password` | HTTP 200 com `message`, `user.username`, `token` e `redirect` |
+| `GET /auth/me` | Sem corpo | Perfil da conta autenticada em `profile` |
+| `PATCH /auth/me` | Um ou mais campos entre `displayName`, `bio` e `photo` | Perfil atualizado em `profile` |
 
 O cadastro exige senha com pelo menos quatro caracteres. O servidor retorna HTTP 400 para campos obrigatórios ausentes, HTTP 409 para nome de usuário ou e-mail em uso e HTTP 401 para credenciais inválidas no login. O token tem validade de 24 horas. O campo `redirect` contém `/equipe`.
 
-As rotas de heróis e missões exigem o cabeçalho `Authorization: Bearer <token>`. A ausência do token resulta em HTTP 401. Tokens inválidos ou expirados resultam em HTTP 403.
+As rotas de perfil, heróis e missões exigem o cabeçalho `Authorization: Bearer <token>`. A ausência do token resulta em HTTP 401. Tokens inválidos ou expirados resultam em HTTP 403.
+
+O perfil inclui `username` para leitura. O nome de exibição aceita até 60 caracteres e a biografia até 280. Envie texto vazio para limpar um desses campos. A foto aceita uma URL de dados em base64 de uma imagem JPEG, PNG ou WebP de até 2 MB e 32 megapixels. A API salva uma miniatura quadrada em WebP de 320 × 320 pixels. Envie `photo: null` para removê-la. Campos omitidos mantêm o valor anterior.
 
 ## Equipe
 

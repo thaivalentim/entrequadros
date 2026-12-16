@@ -13,6 +13,9 @@ const User = new EntitySchema({
       type: 'varchar',
       unique: true,
     },
+    displayName: { type: 'varchar', nullable: true },
+    bio: { type: 'text', nullable: true },
+    photo: { type: 'text', nullable: true, select: false },
     password: {
       type: 'varchar',
     },

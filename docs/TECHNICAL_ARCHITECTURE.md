@@ -41,7 +41,7 @@ O [DataSource](../apps/api/config/database.js) utiliza `apps/api/data/heroes.sql
 
 | Entidade | Tabela | Restrições e dados armazenados |
 | --- | --- | --- |
-| [User](../apps/api/models/User.js) | `users` | Nome de usuário e e-mail únicos, hash bcrypt e data de criação |
+| [User](../apps/api/models/User.js) | `users` | Nome de usuário e e-mail únicos, hash bcrypt, data de criação, nome de exibição, biografia e miniatura da foto |
 | [Hero](../apps/api/models/Hero.js) | `heroes_team` | Uma ficha por combinação de `userId` e `nome`, com habilidade, nível, categoria e origem |
 | [MissionAttempt](../apps/api/models/MissionAttempt.js) | `mission_attempts` | Uma tentativa por combinação de `userId` e `requestId`, com missão, boletim e data de criação |
 

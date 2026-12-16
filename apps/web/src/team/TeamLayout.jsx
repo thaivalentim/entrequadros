@@ -1,11 +1,12 @@
 import { MissionPanel } from '../missions/MissionPanel.jsx';
 import { TeamCatalog } from './TeamCatalog.jsx';
 import { Brand } from '../shared/Brand.jsx';
+import { Avatar } from '../account/Avatar.jsx';
 import { teamViews } from '../app/navigation.js';
 
 const views = Object.keys(teamViews);
 
-function TeamFrame({ headingRef, session, onLink, onSignOut, children }) {
+export function QuartelHeader({ onLink, children }) {
   return (
     <>
       <a className="skip-link" href="#conteudo">
@@ -14,35 +15,44 @@ function TeamFrame({ headingRef, session, onLink, onSignOut, children }) {
       <header className="site-header quartel-header">
         <div className="page-width quartel-header__layout">
           <Brand href="/" onClick={onLink} />
-          {session && (
-            <div className="site-header__actions">
-              <button className="text-button quartel-header__exit" type="button" onClick={onSignOut}>
-                Sair
-              </button>
-            </div>
-          )}
+          {children}
         </div>
       </header>
+    </>
+  );
+}
 
+export function QuartelBanner({ headingRef, image, children }) {
+  return (
+    <div className="quartel-banner">
+      <div className="quartel-banner__photo" aria-hidden="true">
+        <img src={image} alt="" fetchPriority="high" />
+      </div>
+      <div className="page-width quartel-banner__title">
+        <h1 ref={headingRef} tabIndex={-1}>
+          {children}<span aria-hidden="true">.</span>
+        </h1>
+      </div>
+    </div>
+  );
+}
+
+function TeamFrame({ headingRef, session, onLink, profile, children }) {
+  return (
+    <>
+      <QuartelHeader onLink={onLink}>
+        {session && (
+          <a className="quartel-header__profile" href="/perfil" onClick={onLink} aria-label="Meu perfil" title="Meu perfil">
+            <Avatar name={profile?.displayName || session.username} photo={profile?.photo} />
+          </a>
+        )}
+      </QuartelHeader>
       <main className="quartel" id="conteudo" tabIndex={-1}>
-        <div className="quartel-banner">
-          <div className="quartel-banner__photo" aria-hidden="true">
-            <img
-              src="/images/team/quartel-times-square.webp"
-              alt=""
-              fetchPriority="high"
-              width="1400"
-              height="933"
-            />
-          </div>
-          <div className="page-width quartel-banner__title">
-            <h1 ref={headingRef} tabIndex={-1}>
-              Quartel do
-              <br />
-              Entrequadros<span aria-hidden="true">.</span>
-            </h1>
-          </div>
-        </div>
+        <QuartelBanner headingRef={headingRef} image="/images/team/quartel-times-square.webp">
+          Quartel do
+          <br />
+          Entrequadros
+        </QuartelBanner>
         <div className="quartel-workspace">{children}</div>
       </main>
     </>
@@ -98,7 +108,7 @@ export function TeamLayout({
   feedback,
   children,
   headingRef,
-  onSignOut,
+  profile,
 }) {
   const { view, missionId } = route;
   const panels = {
@@ -125,7 +135,7 @@ export function TeamLayout({
     ),
   };
   return (
-    <TeamFrame headingRef={headingRef} session={session} onLink={onLink} onSignOut={onSignOut}>
+    <TeamFrame headingRef={headingRef} session={session} onLink={onLink} profile={profile}>
       <TeamTabs view={view} onChange={onChangeView} />
       {feedback}
       {views.map((id) => (

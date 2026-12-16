@@ -68,7 +68,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   outline-offset: 4px;
 }
 
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 
 button { cursor: pointer; }
 
@@ -239,7 +239,7 @@ h1, h2 {
   font-weight: 700;
 }
 
-.field :is(input, select) {
+.field :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
   min-height: 2.875rem;
@@ -251,7 +251,7 @@ h1, h2 {
   font-weight: 400;
 }
 
-.field :is(input, select):disabled { color: var(--muted); background: var(--paper); }
+.field :is(input, select, textarea):disabled { color: var(--muted); background: var(--paper); }
 
 .field [aria-invalid='true'] { border-color: var(--red-dark); }
 

@@ -7,8 +7,8 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 app.use(cors());
-app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use(express.json());
 app.use('/api/heroes', heroRoutes);
 app.use('/api/missoes', missionRoutes);
 app.use(errorHandler);

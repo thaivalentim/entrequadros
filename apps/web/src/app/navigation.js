@@ -15,6 +15,7 @@ export function createHeroPath(nome) {
 export function readRoute() {
   const { pathname, search } = window.location;
   const query = new URLSearchParams(search);
+  if (/^\/perfil\/?$/.test(pathname)) return { page: 'profile' };
   const dossier = /^\/herois\/([^/]+)\/?$/.exec(pathname);
   if (dossier) return { page: 'dossier', id: dossier[1], nome: dossierName(dossier[1]) };
   if (!/^\/equipe\/?$/.test(pathname)) return { page: 'home' };

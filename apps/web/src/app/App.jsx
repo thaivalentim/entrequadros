@@ -40,6 +40,7 @@ export default function App() {
 
   const catalog = route.page === 'team' && route.view === 'catalogo';
   const authOpen = loginOpen || (!session && !loginDismissed && (
+    route.page === 'profile' ||
     (route.page === 'team' && (route.view === 'equipe' || route.create)) || (route.page === 'dossier' && recovery)
   ));
 
@@ -78,6 +79,7 @@ export default function App() {
     managedFocus.current = false;
 
     document.title = route.page === 'dossier' ? `${route.nome ? displayName(route.nome) : 'Ficha não encontrada'} — Entrequadros`
+      : route.page === 'profile' ? 'Meu perfil — Entrequadros'
       : route.page === 'team' ? 'Quartel do Entrequadros' : 'Entrequadros';
 
     if (!previous || focusHandled || previous === nextKey) return;
@@ -114,7 +116,16 @@ export default function App() {
         catalogReturn: { scroll: window.scrollY, focusId: id },
       }, '');
     }
-    navigate(pathname + query + hash, { state: fromCatalog ? { fromCatalog: true } : null });
+    const fromTeam = route.page === 'team' && pathname === '/perfil';
+    const state = fromCatalog ? { fromCatalog: true } : fromTeam ? { fromTeam: true } : null;
+    navigate(pathname + query + hash, { state });
+  }
+
+  function returnToTeam(event) {
+    if (!isPlainLink(event)) return;
+    event.preventDefault();
+    if (window.history.state?.fromTeam) window.history.back();
+    else navigate('/equipe', { replace: true });
   }
 
   function returnToCatalog(event) {
@@ -199,6 +210,7 @@ export default function App() {
           catalogFilters={{ search, available, onSearch: setSearch, onAvailable: setAvailable }}
           onChangeView={changeView}
           onCatalog={returnToCatalog}
+          onReturnToTeam={returnToTeam}
           onLogin={openLogin}
           onLink={followLink}
           onSignOut={signOut}

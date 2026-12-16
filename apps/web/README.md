@@ -10,6 +10,7 @@ O Vite encaminha requisições iniciadas por `/api` para `http://127.0.0.1:3001`
 | --- | --- | --- |
 | `/` | Página inicial | Público |
 | `/equipe` | Gerenciamento de integrantes | Autenticado |
+| `/perfil` | Consulta e edição do perfil, foto e saída da conta pelo avatar do Quartel | Autenticado |
 | `/equipe?aba=catalogo` | Catálogo de heróis | Público |
 | `/herois/<id>` | Ficha e história do herói | Público |
 | `/equipe?aba=missoes` | Lista de edições | Público |

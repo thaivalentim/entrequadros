@@ -13,12 +13,17 @@
   min-height: calc(var(--header-height) - 3px);
 }
 
-.quartel-header__exit {
-  padding-inline: var(--space-3);
-  border: 1px solid rgb(225 231 241 / 42%);
+.quartel-header__profile {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 50%;
+  text-decoration: none;
 }
 
-.quartel-header .quartel-header__exit:hover { color: var(--yellow); }
+.quartel-header__profile .avatar { border: 2px solid var(--paper-light); }
+.quartel-header__profile:hover .avatar { border-color: var(--yellow); transform: scale(1.08); }
 
 .quartel {
   min-height: calc(100svh - var(--header-height));
@@ -508,7 +513,6 @@
   }
 
   .quartel-header :is(.brand, .site-header__actions) { grid-area: auto; }
-  .quartel-header__exit { padding-inline: var(--space-1); }
 
   .quartel-banner {
     align-items: end;
